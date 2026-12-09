@@ -612,8 +612,8 @@ function authselectInit {
 ## Main program-flow
 ######################
 OPTIONBUFR=$( getopt \
-  -o Ff:hm:t:Xz: \
-  --long cross-distro,fstype:,grub-timeout:,help,mountpoint:,no-fips,no-tmpfs,timezone,use-submgr \
+  -o Ff:hm:p:t:Xz: \
+  --long cross-distro,default-user:,fstype:,grub-timeout:,help,mountpoint:,no-fips,no-tmpfs,timezone,use-submgr \
   -n "${PROGNAME}" -- "$@")
 
 eval set -- "${OPTIONBUFR}"
@@ -681,6 +681,9 @@ do
             ;;
         esac
         ;;
+    -p|--default-user)
+        # TODO: valid username checking
+        MAINTUSR="${1}"
     -X|--cross-distro)
         ISCROSSDISTRO=TRUE
         shift
