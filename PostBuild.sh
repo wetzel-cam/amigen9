@@ -684,6 +684,7 @@ do
     -p|--default-user)
         # TODO: valid username checking
         MAINTUSR="${1}"
+        shift 2
         ;;
     -X|--cross-distro)
         ISCROSSDISTRO=TRUE
