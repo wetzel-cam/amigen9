@@ -172,6 +172,8 @@ function CreateFstab {
 function ConfigureCloudInit {
   local CLINITUSR
   local CLOUDCFG
+  local SUDOPERMS
+  local SELINUXUSR
 
   CLOUDCFG="${CHROOTMNT}/etc/cloud/cloud.cfg"
   CLINITUSR="$(
@@ -179,6 +181,16 @@ function ConfigureCloudInit {
       "${CLOUDCFG}" | \
     awk '{print $2}'
   )"
+
+  # Unconfine the default user
+  if [[ -n "$UNCONFINED" ]];
+  then
+    SUDOPERMS='ALL=(root) NOPASSWD:ALL'
+    SELINUXUSR='unconfined_u'
+  else
+    SUDOPERMS='ALL=(root) TYPE=sysadm_t ROLE=sysadm_r NOPASSWD:ALL'
+    SELINUXUSR='staff_u'
+  fi
 
   # Reset key parms in standard cloud.cfg file
   if [ "${CLINITUSR}" = "" ]
@@ -203,9 +215,9 @@ function ConfigureCloudInit {
       printf "   lock_passwd: true\n"
       printf "   gecos: Local Maintenance User\n"
       printf "   groups: [wheel, adm]\n"
-      printf "   sudo: ['ALL=(root) TYPE=sysadm_t ROLE=sysadm_r NOPASSWD:ALL']\n"
+      printf "   sudo: ['%s']\n" "${SUDOPERMS}"
       printf "   shell: /bin/bash\n"
-      printf "   selinux_user: staff_u\n"
+      printf "   selinux_user: %s\n" "${SELINUXUSR}"
       printf "  distro: rhel\n"
       printf "  paths:\n"
       printf "   cloud_dir: /var/lib/cloud\n"
@@ -612,8 +624,8 @@ function authselectInit {
 ## Main program-flow
 ######################
 OPTIONBUFR=$( getopt \
-  -o Ff:hm:i:t:Xz: \
-  --long cross-distro,initial-user:,fstype:,grub-timeout:,help,mountpoint:,no-fips,no-tmpfs,timezone,use-submgr \
+  -o Ff:hm:i:t:uXz: \
+  --long cross-distro,initial-user:,fstype:,grub-timeout:,help,mountpoint:,no-fips,no-tmpfs,timezone,unconfined,use-submgr \
   -n "${PROGNAME}" -- "$@")
 
 eval set -- "${OPTIONBUFR}"
@@ -685,6 +697,10 @@ do
         # TODO: valid username checking
         MAINTUSR="${2}"
         shift 2
+        ;;
+    -u|--unconfined)
+        UNCONFINED=true
+        shift
         ;;
     -X|--cross-distro)
         ISCROSSDISTRO=TRUE
