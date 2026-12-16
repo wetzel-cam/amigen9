@@ -14,7 +14,7 @@ Usage: ./PostBuild.sh [GNU long option] [option] ...
         --help              See "-h" short-option
         --mountpoint        See "-m" short-option
         --no-tmpfs          Disable /tmp as tmpfs behavior
-        --initial-user      See "-p" short-option
+        --initial-user      See "-i" short-option
         --timezone          See "-z" short-option
         --use-submgr        Do not disable subscription-manager service
 ~~~
