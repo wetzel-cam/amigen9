@@ -613,7 +613,7 @@ function authselectInit {
 ######################
 OPTIONBUFR=$( getopt \
   -o Ff:hm:p:t:Xz: \
-  --long cross-distro,default-user:,fstype:,grub-timeout:,help,mountpoint:,no-fips,no-tmpfs,timezone,use-submgr \
+  --long cross-distro,initial-user:,fstype:,grub-timeout:,help,mountpoint:,no-fips,no-tmpfs,timezone,use-submgr \
   -n "${PROGNAME}" -- "$@")
 
 eval set -- "${OPTIONBUFR}"
@@ -681,7 +681,7 @@ do
             ;;
         esac
         ;;
-    -p|--default-user)
+    -i|--initial-user)
         # TODO: valid username checking
         MAINTUSR="${2}"
         shift 2
