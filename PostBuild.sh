@@ -612,7 +612,7 @@ function authselectInit {
 ## Main program-flow
 ######################
 OPTIONBUFR=$( getopt \
-  -o Ff:hm:p:t:Xz: \
+  -o Ff:hm:i:t:Xz: \
   --long cross-distro,initial-user:,fstype:,grub-timeout:,help,mountpoint:,no-fips,no-tmpfs,timezone,use-submgr \
   -n "${PROGNAME}" -- "$@")
 
