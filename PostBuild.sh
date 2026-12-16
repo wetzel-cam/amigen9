@@ -183,7 +183,7 @@ function ConfigureCloudInit {
   )"
 
   # Unconfine the default user
-  if [[ -n "$UNCONFINED" ]];
+  if [[ -n "${UNCONFINED:-}" ]];
   then
     SUDOPERMS='ALL=(root) NOPASSWD:ALL'
     SELINUXUSR='unconfined_u'
